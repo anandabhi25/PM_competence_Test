@@ -28,12 +28,14 @@ export function createCountdown({ timer, label, fill, alert, onExpire }) {
     animation = undefined;
     deadline = undefined;
     alert.textContent = '';
+    delete timer.dataset.running;
     timer.classList.remove('is-low');
   }
 
   function start(endsAt, duration) {
     deadline = endsAt;
     warned = false;
+    timer.dataset.running = 'true';
     if (!reduceMotion.matches) {
       animation = fill.animate(
         [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
@@ -47,6 +49,7 @@ export function createCountdown({ timer, label, fill, alert, onExpire }) {
     clearTimeout(timeout);
     deadline = undefined;
     alert.textContent = '';
+    delete timer.dataset.running;
     animation?.pause();
     if (timedOut) {
       label.textContent = '0s';

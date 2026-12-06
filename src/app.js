@@ -1,13 +1,17 @@
 import { createCountdown } from './countdown.js';
-import { createQuestionBank, createRound, maximumScore, recordAnswer, roles, roundSize, shuffle, timeLimit } from './quiz.js';
+import { missedQuestions, rememberMisses } from './preferences.js';
+import { competencies, competencyBreakdown, createQuestionBank, createRound, maximumScore, recordAnswer, roles, roundSize, shuffle, timeLimit } from './quiz.js';
+import { countUp, renderCompetencies, shareResult } from './results.js';
+import questions from './questions.json';
 
 const byId = id => document.getElementById(id);
 const root = document.documentElement;
 const themeToggle = byId('theme-toggle');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const themeKey = root.dataset.themeStorage;
-const bank = createQuestionBank(JSON.parse(byId('question-bank').textContent));
+const bank = createQuestionBank(questions);
 const scoreFormat = new Intl.NumberFormat('en');
+const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const quiz = byId('quiz');
 const options = byId('options');
 const countdown = createCountdown({
@@ -19,6 +23,8 @@ const countdown = createCountdown({
 });
 let selectedRole;
 let round;
+let screen = 'home';
+let transition;
 
 function applyTheme(theme) {
   root.dataset.theme = theme;
@@ -26,11 +32,20 @@ function applyTheme(theme) {
   themeColor.content = getComputedStyle(root).getPropertyValue('--canvas').trim();
 }
 
-function selectScreen(id) {
-  for (const screen of ['home', 'quiz', 'results']) {
-    byId(screen).hidden = screen !== id;
+function selectScreen(id, onShow) {
+  const previous = screen;
+  screen = id;
+  transition?.skipTransition();
+  const swap = () => {
+    for (const name of ['home', 'quiz', 'results']) byId(name).hidden = name !== id;
+    window.scrollTo(0, 0);
+    onShow();
+  };
+  if (previous !== id && motion.matches && document.startViewTransition) {
+    transition = document.startViewTransition(swap);
+  } else {
+    swap();
   }
-  window.scrollTo(0, 0);
 }
 
 function chooseRole(role) {
@@ -46,26 +61,32 @@ function changeRole() {
   selectedRole = undefined;
   byId('role-settings').hidden = true;
   byId('role-picker').hidden = false;
-  selectScreen('home');
-  byId('scope-title').focus();
+  selectScreen('home', () => byId('scope-title').focus());
 }
 
 function startRound() {
-  if (!selectedRole) return;
+  if (!selectedRole || screen === 'quiz') return;
   round = createRound(
     selectedRole,
     byId('player').value.trim(),
     !byId('practice').checked,
-    bank.drawRound(selectedRole)
+    bank.drawRound(selectedRole, missedQuestions)
   );
-  selectScreen('quiz');
-  renderQuestion();
+  selectScreen('quiz', renderQuestion);
 }
 
 function updateProgress() {
+  const correct = round.answers.filter(answer => answer.correct).length;
+  const answered = round.answers.length;
   byId('current-score').textContent = scoreFormat.format(round.score);
-  byId('current-correct').textContent = round.answers.filter(answer => answer.correct).length;
-  byId('progress').value = round.answers.length;
+  byId('current-correct').textContent = correct;
+  const progress = byId('progress');
+  progress.setAttribute('aria-valuenow', String(answered));
+  progress.setAttribute('aria-valuetext', answered + ' of ' + roundSize + ' answered, ' + correct + ' correct');
+  for (const [index, pip] of [...progress.children].entries()) {
+    const answer = round.answers[index];
+    pip.dataset.state = answer ? (answer.correct ? 'ok' : 'miss') : '';
+  }
 }
 
 function renderQuestion() {
@@ -88,7 +109,9 @@ function renderQuestion() {
     const text = document.createElement('span');
     text.textContent = choice.text;
     button.append(number, text);
-    button.addEventListener('click', () => submitAnswer(choice.index));
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') !== 'true') submitAnswer(choice.index);
+    });
     return button;
   });
   options.replaceChildren(...buttons);
@@ -107,7 +130,7 @@ function submitAnswer(index) {
   countdown.stop(timedOut);
 
   for (const button of options.children) {
-    button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
     const optionIndex = Number(button.dataset.option);
     const best = optionIndex === item.correct;
     if (best || optionIndex === answer.index) {
@@ -142,11 +165,18 @@ function nextQuestion() {
 }
 
 function finishRound() {
+  if (screen !== 'quiz') return;
+  rememberMisses(round.answers);
   const correct = round.answers.filter(answer => answer.correct).length;
+  const breakdown = competencyBreakdown(round.answers);
   byId('result-title').textContent = round.name ? round.name + '’s round' : 'Round complete';
-  byId('result-score').textContent = scoreFormat.format(round.score);
-  byId('score-max').textContent = '/ ' + scoreFormat.format(maximumScore(round));
-  byId('result-caption').textContent = roles[round.role] + ' · ' + correct + ' of ' + roundSize + ' correct' + (round.timed ? '' : ' · Untimed');
+  const max = scoreFormat.format(maximumScore(round));
+  byId('score-max').textContent = '/ ' + max;
+  byId('score-accessible').textContent = scoreFormat.format(round.score) + ' of ' + max + ' points';
+  const caption = roles[round.role] + ' · ' + correct + ' of ' + roundSize + ' correct' + (round.timed ? '' : ' · Untimed');
+  byId('result-caption').textContent = correct === roundSize ? caption : caption + ' · Revisit ' + competencies[breakdown[0].competency];
+  byId('share-status').textContent = '';
+  renderCompetencies(byId('competencies'), breakdown);
   byId('reviews').replaceChildren(...round.answers.map(({item, index, correct, timedOut}, position) => {
     const review = document.createElement('details');
     const summary = document.createElement('summary');
@@ -163,8 +193,10 @@ function finishRound() {
     review.append(summary, prompt, choice, best, why);
     return review;
   }));
-  selectScreen('results');
-  byId('result-title').focus({preventScroll: true});
+  selectScreen('results', () => {
+    byId('result-title').focus({preventScroll: true});
+    countUp(byId('result-score'), round.score, value => scoreFormat.format(value), motion);
+  });
 }
 
 applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -189,12 +221,33 @@ byId('start-form').addEventListener('submit', event => {
 });
 byId('next').addEventListener('click', nextQuestion);
 byId('again').addEventListener('click', startRound);
+byId('share-result').addEventListener('click', async () => {
+  const button = byId('share-result');
+  button.setAttribute('aria-busy', 'true');
+  button.disabled = true;
+  try {
+    const status = await shareResult({
+      name: round.name,
+      score: scoreFormat.format(round.score),
+      max: scoreFormat.format(maximumScore(round)),
+      role: roles[round.role],
+      correct: round.answers.filter(answer => answer.correct).length,
+      size: roundSize,
+    });
+    byId('share-status').textContent = status;
+  } catch {
+    byId('share-status').textContent = 'Could not create the result image. Try again.';
+  } finally {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+  }
+});
 byId('sources-link').addEventListener('click', () => {
   byId('sources').open = true;
 });
 
 quiz.addEventListener('keydown', event => {
-  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (screen !== 'quiz' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   const answered = round.answers.length > round.index;
   if (answered && event.key === 'Enter' && event.target === byId('verdict')) {
     event.preventDefault();

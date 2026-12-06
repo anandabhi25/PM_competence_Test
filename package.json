@@ -4,10 +4,15 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "lint": "eslint src scripts eslint.config.js"
+    "lint": "eslint src scripts tests eslint.config.js playwright.config.js",
+    "check:bank": "node scripts/check-bank.mjs",
+    "test": "playwright test",
+    "csp": "node scripts/build.mjs dist/index.html --update-csp"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "globals": "17.15.0"
