@@ -1,7 +1,7 @@
 # Product Judgement Challenge
 
-A browser-based practice quiz for Product Owners, Product Managers, and AI Product Managers.
+[Play the hosted challenge](https://product-judgement-challenge.red-wood-4702.chatgpt.site/)
 
-[Open the hosted challenge](https://product-judgement-challenge.red-wood-4702.chatgpt.site/)
+Choose Product Owner, Product Manager, or AI Product Manager to play an eight-question round from that role's 24 scenarios. Every answer includes a rationale. Choose timed or untimed practice before starting, and use the top-right control to switch between light and dark.
 
-The standalone `index.html` contains 72 questions, eight-question rounds, timed and untimed modes, and feedback by role. Open it in a browser to play locally. Source credits are in the quiz footer.
+Open the standalone `index.html` in a browser to play locally. The question bank and source credits are included in the file.

@@ -6,11 +6,19 @@
 <meta name="theme-color" content="#f2f5fa">
 <meta name="description" content="Practice Product Owner, Product Manager, and AI Product Manager decisions in eight-question rounds.">
 <title>Product Judgement Challenge</title>
+<script>
+try {
+  if (localStorage.getItem('product-judgement-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch {}
+</script>
 <style>
 :root {
   color-scheme: light;
   --paper: #f2f5fa;
-  --white: #fff;
+  --surface: #fff;
+  --on-panel: #fff;
   --ink: #11131e;
   --muted: #485064;
   --forest: #12141e;
@@ -18,20 +26,39 @@
   --lime: #cbff00;
   --line: #d6dce7;
   --soft: #e9edf5;
+  --dots: #d9ddeb;
+  --focus: #4342a8;
+  --control-border: #9da7ba;
   --correct: #e5f5d8;
   --error: #fce9e2;
   --error-ink: #843c2d;
+  --error-label: #843c2d;
   --round: .65rem;
   font-family: system-ui, sans-serif;
   font-synthesis: none;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #191c27;
+  --surface: #222635;
+  --ink: #f3f5fb;
+  --muted: #c5ccdf;
+  --line: #424959;
+  --soft: #313749;
+  --dots: #34394a;
+  --focus: #cbff00;
+  --control-border: #697287;
+  --correct: #253c30;
+  --error: #492f35;
+  --error-ink: #ffbab0;
+}
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); min-width: 0; background-image: radial-gradient(circle, #d9ddeb 1px, transparent 1.6px); background-size: 28px 28px; background-position: 14px 14px; }
+body { margin: 0; background: var(--paper); color: var(--ink); min-width: 0; background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.6px); background-size: 28px 28px; background-position: 14px 14px; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid #4342a8; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .dark :focus-visible { outline-color: var(--lime); }
 :focus:not(:focus-visible) { outline: none; }
 .wrap { width: min(100% - 3rem, 75rem); margin-inline: auto; }
@@ -40,6 +67,14 @@ a { color: inherit; }
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
 }
 .header-inner { min-height: 5.1rem; }
+.header-actions { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle {
+  min-height: 2.5rem; border: 1px solid var(--control-border); border-radius: .45rem;
+  padding: .35rem .65rem; background: var(--surface); color: var(--ink);
+  white-space: nowrap; font-size: .875rem; font-weight: 650;
+}
+.theme-toggle:hover { background: var(--soft); }
+.theme-toggle[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #11131e; }
 .brand { align-items: center; display: flex; gap: .8rem; font-weight: 750; letter-spacing: -.025em; }
 .brand-mark {
   display: grid; grid-template-columns: repeat(2, .43rem); grid-auto-rows: .43rem;
@@ -54,7 +89,7 @@ main { min-height: calc(100vh - 12rem); padding-block: clamp(2.4rem, 6vw, 5rem);
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { letter-spacing: -.045em; }
 .hero-title { font-size: clamp(2.6rem, 5.9vw, 5.25rem); font-weight: 800; line-height: .95; }
-.hero-title .accent { display: inline; background: var(--lime); box-decoration-break: clone; padding-inline: .08em; }
+.hero-title .accent { display: inline; background: var(--lime); color: #11131e; box-decoration-break: clone; padding-inline: .08em; }
 .lead { color: var(--muted); line-height: 1.55; font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 31rem; margin-top: 1.35rem; }
 .stats {
   display: grid; grid-template-columns: repeat(3, 1fr); max-width: 29rem;
@@ -64,42 +99,46 @@ h1, h2, h3 { letter-spacing: -.045em; }
 .stats div + div { padding-left: clamp(.55rem, 2vw, 1.25rem); border-left: 1px solid var(--line); }
 .stats dt { color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .stats dd { order: -1; margin: 0 0 .2rem; font-weight: 780; line-height: 1; font-size: 1.65rem; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-.start-form { max-width: 29rem; display: grid; gap: .85rem; }
+.start-form { max-width: 29rem; display: grid; gap: .85rem; margin-top: 1.35rem; }
 .name-label { font-size: .9rem; font-weight: 700; }
-.name-label span { font-weight: 450; color: var(--muted); }
+.name-label span { font-weight: 450; color: #e0e4f0; }
 .input {
-  width: 100%; margin-top: .4rem; padding: .8rem .9rem; border: 1px solid #9da7ba;
-  background: var(--white); color: var(--ink); border-radius: .65rem;
+  width: 100%; margin-top: .4rem; padding: .8rem .9rem; border: 1px solid var(--control-border);
+  background: var(--surface); color: var(--ink); border-radius: .65rem;
 }
-.check { display: flex; align-items: center; gap: .65rem; width: fit-content; font-size: .9rem; color: var(--muted); cursor: pointer; }
-.check input { accent-color: #141625; width: 1.05rem; height: 1.05rem; margin: 0; }
+.check { display: flex; align-items: center; gap: .65rem; width: fit-content; font-size: .9rem; color: #e0e4f0; cursor: pointer; }
+.check input { accent-color: var(--lime); width: 1.05rem; height: 1.05rem; margin: 0; }
 .btn {
   min-height: 3rem; display: inline-flex; justify-content: center; align-items: center; padding: .8rem 1.2rem;
   border: 1px solid transparent; border-radius: .65rem; background: var(--forest);
-  color: var(--white); font-weight: 730; text-decoration: none;
+  color: var(--on-panel); font-weight: 730; text-decoration: none;
 }
 .btn:hover { background: #272a39; }
-.start-form .btn { background: var(--lime); color: var(--ink); border-color: #b0da00; }
-.start-form .btn:hover { background: #e1ff70; }
-.btn-light { background: var(--lime); color: var(--ink); }
+.btn-light { background: var(--lime); color: #11131e; }
 .btn-light:hover { background: #e1ff70; }
-.btn-ghost { background: transparent; border-color: #9da7ba; color: var(--ink); }
-.btn-ghost:hover { background: var(--soft); }
+.btn-ghost { background: transparent; border-color: #697287; color: var(--on-panel); }
+.btn-ghost:hover { background: #272a39; }
 .scope-card, .round-panel, .score-card {
   padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--round);
-  color: var(--white); background-color: var(--forest-deep);
-  border: 1px solid #282b39;
+  color: var(--on-panel); background-color: var(--forest-deep);
+  border: 1px solid var(--line);
 }
 .card-heading { font-size: clamp(1.75rem, 3.8vw, 2.8rem); line-height: 1.05; }
 .card-summary { color: #e0e4f0; margin-top: .65rem; line-height: 1.5; }
 .role-list { margin: 1.35rem 0 .1rem; padding: 0; list-style: none; }
-.role-row { display: grid; grid-template-columns: 3rem 1fr; align-items: center; gap: .95rem; padding: 1rem 0; border-top: 1px solid #444957; }
+.role-list li + li { margin-top: .55rem; }
+.role-row {
+  display: grid; grid-template-columns: 3rem 1fr; align-items: center; gap: .95rem;
+  width: 100%; padding: .65rem; border: 1px solid #646a79; border-radius: .52rem;
+  background: transparent; color: var(--on-panel); text-align: left;
+}
+.role-row:hover { background: #272a39; border-color: var(--lime); }
 .role-tag {
   height: 2.65rem; display: grid; place-items: center; color: var(--lime); border: 1px solid #646a79;
   font-size: .85rem; font-weight: 800; border-radius: .52rem;
 }
-.role-row h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-bottom: .18rem; }
-.role-row p { margin: 0; color: #e0e4f0; font-size: .9rem; line-height: 1.4; }
+.role-name { display: block; font-weight: 700; margin-bottom: .18rem; }
+.role-description { display: block; color: #e0e4f0; font-size: .9rem; line-height: 1.4; }
 .footer { border-top: 1px solid var(--line); padding-block: 1.15rem; color: var(--muted); }
 .footer small { font-size: .875rem; }
 .footer details { margin-top: .8rem; }
@@ -108,20 +147,20 @@ h1, h2, h3 { letter-spacing: -.045em; }
 .source-list { padding-left: 1.15rem; margin-bottom: 0; line-height: 1.65; font-size: .9rem; }
 .quiz-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); gap: 1.5rem; align-items: start; }
 .question-card, .review-card {
-  min-width: 0; border: 1px solid var(--line); background: var(--white);
+  min-width: 0; border: 1px solid var(--line); background: var(--surface);
   border-radius: var(--round); padding: clamp(1.05rem, 3.7vw, 2.55rem);
 }
 .question-heading { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.25; text-wrap: pretty; }
 .question-meta { font-size: .9rem; color: var(--muted); font-weight: 680; }
 .quiz-top { display: flex; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
 .timer { display: flex; gap: .5rem; align-items: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.timer-ring { --time: 100%; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: conic-gradient(#424188 var(--time), var(--soft) 0); }
+.timer-ring { --time: 100%; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: conic-gradient(var(--focus) var(--time), var(--soft) 0); }
 .timer.is-low { color: var(--error-ink); }
-.timer.is-low .timer-ring { background: conic-gradient(var(--error-ink) var(--time), #f4ded5 0); }
+.timer.is-low .timer-ring { background: conic-gradient(var(--error-ink) var(--time), var(--error) 0); }
 .options { display: grid; gap: .6rem; margin-top: 1.3rem; }
 .option {
   width: 100%; display: grid; grid-template-columns: 2rem 1fr; column-gap: .8rem; align-items: center; text-align: left;
-  background: var(--white); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); padding: .72rem .8rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); padding: .72rem .8rem;
   line-height: 1.4; min-height: 3.55rem;
 }
 .option:hover:enabled { background: var(--paper); border-color: #707c98; }
@@ -129,8 +168,8 @@ h1, h2, h3 { letter-spacing: -.045em; }
 .option.is-correct { background: var(--correct); border-color: #6b9655; }
 .option.is-incorrect { background: var(--error); border-color: #bb7968; }
 .option-number { border-radius: .35rem; background: var(--soft); display: grid; place-items: center; font-weight: 750; width: 2rem; height: 2rem; }
-.option.is-correct .option-number { background: #285f3a; color: var(--white); }
-.option.is-incorrect .option-number { background: var(--error-ink); color: var(--white); }
+.option.is-correct .option-number { background: #285f3a; color: var(--on-panel); }
+.option.is-incorrect .option-number { background: var(--error-label); color: var(--on-panel); }
 .choice-status { font-size: .875rem; font-weight: 750; grid-column: 2; margin: .15rem 0 0; }
 .feedback { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .feedback-heading { font-size: 1.1rem; font-weight: 760; }
@@ -155,15 +194,11 @@ h1, h2, h3 { letter-spacing: -.045em; }
 .big-score { color: var(--lime); font-size: clamp(3.2rem, 7vw, 5.6rem); font-weight: 800; letter-spacing: -.08em; line-height: 1; margin-top: .95rem; }
 .big-score small { font-size: 1rem; letter-spacing: normal; font-weight: 550; color: #e0e4f0; }
 .score-caption { color: #e0e4f0; margin-top: .45rem; }
-.result-actions { margin-top: 1.35rem; }
-.review-card h3 { font-size: 1.45rem; }
-.role-scores { margin: .85rem 0 1.35rem; }
-.role-scores div { padding: .68rem 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line); }
-.role-scores dd { margin: 0; font-weight: 750; }
+.result-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
+.review-card h3 { font-size: 1.45rem; margin-bottom: .35rem; }
 .review-card details { padding: .65rem 0; border-bottom: 1px solid var(--line); }
 .review-card summary { cursor: pointer; line-height: 1.5; }
 .review-card details p { font-size: .93rem; line-height: 1.5; color: var(--muted); margin-top: .4rem; }
-.review-card .role-scores + h3 { margin-bottom: .35rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 49rem) {
   .home-layout, .results-layout { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -179,6 +214,7 @@ h1, h2, h3 { letter-spacing: -.045em; }
 @media (max-width: 28rem) {
   .wrap { width: calc(100% - 1.4rem); }
   .header-inner { min-height: 3.8rem; }
+  .header-actions .top-link { display: none; }
   main { padding-block: 1.35rem; }
   .hero-title { font-size: clamp(2.5rem, 10vw, 3rem); }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: .5rem; }
@@ -192,34 +228,43 @@ h1, h2, h3 { letter-spacing: -.045em; }
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span>Product Judgement Challenge</span>
     </div>
-    <a class="top-link" id="sources-link" href="#sources">Sources</a>
+    <div class="header-actions">
+      <a class="top-link" id="sources-link" href="#sources">Sources</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
   </div>
 </header>
 <main class="wrap">
   <section class="home-layout" id="home">
     <div>
       <h1 class="hero-title">Make the <span class="accent">call.</span></h1>
-      <p class="lead">Work through eight product decisions and get a score for each role.</p>
+      <p class="lead">Practise decisions for your role and see the reasoning after each answer.</p>
       <dl class="stats">
         <div><dt>Decisions per round</dt><dd>8</dd></div>
         <div><dt>Per decision</dt><dd>25s</dd></div>
         <div><dt>Points possible</dt><dd>1,000</dd></div>
       </dl>
-      <form class="start-form" id="start-form">
-        <label class="name-label" for="player">Name <span>(optional)</span><input class="input" id="player" name="player" type="text" autocomplete="off" maxlength="40"></label>
-        <label class="check"><input id="practice" type="checkbox"> Untimed practice</label>
-        <button class="btn" type="submit">Start challenge</button>
-      </form>
     </div>
-    <aside class="scope-card dark" aria-labelledby="scope-title">
-      <h2 class="card-heading" id="scope-title">Practice by role</h2>
-      <p class="card-summary"><span id="bank-count">72</span> scenarios. See the reasoning after every answer.</p>
-      <ul class="role-list">
-        <li class="role-row"><span class="role-tag" aria-hidden="true">PO</span><div><h3>Product Owner</h3><p>Backlog, delivery, and release decisions</p></div></li>
-        <li class="role-row"><span class="role-tag" aria-hidden="true">PM</span><div><h3>Product Manager</h3><p>Discovery, strategy, and experiments</p></div></li>
-        <li class="role-row"><span class="role-tag" aria-hidden="true">AI</span><div><h3>AI Product Manager</h3><p>Evaluation, unit economics, and rollout</p></div></li>
-      </ul>
-    </aside>
+    <div class="scope-card dark">
+      <section id="role-picker" aria-labelledby="scope-title">
+        <h2 class="card-heading" id="scope-title" tabindex="-1">Choose your role</h2>
+        <ul class="role-list" id="role-options">
+          <li><button class="role-row" type="button" data-role="po" aria-labelledby="po-name" aria-describedby="po-description"><span class="role-tag" aria-hidden="true">PO</span><span><span class="role-name" id="po-name">Product Owner</span><span class="role-description" id="po-description">Backlog, delivery, and release decisions</span></span></button></li>
+          <li><button class="role-row" type="button" data-role="pm" aria-labelledby="pm-name" aria-describedby="pm-description"><span class="role-tag" aria-hidden="true">PM</span><span><span class="role-name" id="pm-name">Product Manager</span><span class="role-description" id="pm-description">Discovery, strategy, and experiments</span></span></button></li>
+          <li><button class="role-row" type="button" data-role="ai" aria-labelledby="ai-name" aria-describedby="ai-description"><span class="role-tag" aria-hidden="true">AI</span><span><span class="role-name" id="ai-name">AI Product Manager</span><span class="role-description" id="ai-description">Evaluation, unit economics, and rollout</span></span></button></li>
+        </ul>
+      </section>
+      <section id="role-settings" aria-labelledby="selected-role" hidden>
+        <h2 class="card-heading" id="selected-role" tabindex="-1"></h2>
+        <p class="card-summary" id="role-summary"></p>
+        <form class="start-form" id="start-form">
+          <label class="name-label" for="player">Name <span>(optional)</span><input class="input" id="player" name="player" type="text" autocomplete="off" maxlength="40"></label>
+          <label class="check"><input id="practice" type="checkbox"> Untimed practice</label>
+          <button class="btn btn-light" type="submit">Start challenge</button>
+          <button class="btn btn-ghost" id="change-role" type="button">Change role</button>
+        </form>
+      </section>
+    </div>
   </section>
   <section class="quiz-layout" id="quiz" aria-label="Challenge round" hidden>
     <div class="question-card">
@@ -251,11 +296,12 @@ h1, h2, h3 { letter-spacing: -.045em; }
       <h2 id="result-title" tabindex="-1">Round complete</h2>
       <p class="big-score"><span id="result-score"></span> <small id="score-max"></small></p>
       <p class="score-caption" id="result-caption"></p>
-      <div class="result-actions"><button class="btn btn-light" id="again" type="button">Play another round</button></div>
+      <div class="result-actions">
+        <button class="btn btn-light" id="again" type="button">Play another round</button>
+        <button class="btn btn-ghost" id="result-change-role" type="button">Change role</button>
+      </div>
     </div>
     <div class="review-card">
-      <h3>Results by role</h3>
-      <dl class="role-scores" id="role-scores"></dl>
       <h3>Review decisions</h3>
       <div id="reviews"></div>
     </div>
@@ -1384,11 +1430,14 @@ const speedPoints = 50;
 const fullBonusThrough = 15_000;
 const roundSize = 8;
 const byId = id => document.getElementById(id);
-const roleKeys = Object.keys(roles);
-const decks = Object.fromEntries(roleKeys.map(role => [role, []]));
-const lastRoundIds = new Set();
+const pools = Object.fromEntries(Object.keys(roles).map(role => [
+  role, bank.filter(question => question.role === role),
+]));
+const rotations = Object.fromEntries(Object.keys(roles).map(role => [
+  role, {deck: [], lastRoundIds: new Set()},
+]));
 const scoreFormat = new Intl.NumberFormat('en');
-let roundsStarted = 0;
+let selectedRole;
 let game;
 
 function shuffle(items) {
@@ -1400,26 +1449,27 @@ function shuffle(items) {
   return shuffled;
 }
 
-function drawRound() {
-  const smallerRole = roundsStarted % roleKeys.length;
-  const selected = [];
-  roleKeys.forEach((role, index) => {
-    const count = index === smallerRole ? 2 : 3;
-    const deck = decks[role];
+function drawRound(role) {
+  const rotation = rotations[role];
+  const {deck, lastRoundIds} = rotation;
+  if (deck.length < roundSize) {
     const reserved = new Set(deck.map(question => question.id));
-    if (deck.length < count) {
-      const candidates = shuffle(bank.filter(question => question.role === role && !reserved.has(question.id)));
-      deck.push(
-        ...candidates.filter(question => !lastRoundIds.has(question.id)),
-        ...candidates.filter(question => lastRoundIds.has(question.id))
-      );
-    }
-    selected.push(...deck.splice(0, count));
-  });
-  lastRoundIds.clear();
-  selected.forEach(question => lastRoundIds.add(question.id));
-  roundsStarted++;
-  return shuffle(selected);
+    const candidates = shuffle(pools[role].filter(question => !reserved.has(question.id)));
+    deck.push(
+      ...candidates.filter(question => !lastRoundIds.has(question.id)),
+      ...candidates.filter(question => lastRoundIds.has(question.id))
+    );
+  }
+  const round = deck.splice(0, roundSize);
+  rotation.lastRoundIds = new Set(round.map(question => question.id));
+  return round;
+}
+
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  byId('theme-toggle').setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#191c27' : '#f2f5fa';
 }
 
 function selectScreen(id) {
@@ -1430,10 +1480,12 @@ function selectScreen(id) {
 }
 
 function startRound() {
+  if (!selectedRole) return;
   game = {
+    role: selectedRole,
     name: byId('player').value.trim(),
     timed: !byId('practice').checked,
-    questions: drawRound(),
+    questions: drawRound(selectedRole),
     index: 0,
     answers: [],
     score: 0,
@@ -1443,6 +1495,23 @@ function startRound() {
   };
   selectScreen('quiz');
   renderQuestion();
+}
+
+function chooseRole(role) {
+  selectedRole = role;
+  byId('selected-role').textContent = roles[role];
+  byId('role-summary').textContent = pools[role].length + ' scenarios · ' + roundSize + ' per round';
+  byId('role-picker').hidden = true;
+  byId('role-settings').hidden = false;
+  byId('selected-role').focus();
+}
+
+function changeRole() {
+  selectedRole = undefined;
+  byId('role-settings').hidden = true;
+  byId('role-picker').hidden = false;
+  selectScreen('home');
+  byId('scope-title').focus();
 }
 
 function updateProgress() {
@@ -1455,7 +1524,7 @@ function renderQuestion() {
   const item = game.questions[game.index];
   game.locked = false;
   byId('feedback').hidden = true;
-  byId('question-meta').textContent = 'Decision ' + (game.index + 1) + ' of ' + roundSize;
+  byId('question-meta').textContent = roles[game.role] + ' · Decision ' + (game.index + 1) + ' of ' + roundSize;
   byId('question').textContent = item.prompt;
   byId('timer-alert').textContent = '';
   byId('timer').hidden = !game.timed;
@@ -1562,17 +1631,7 @@ function finishRound() {
   byId('result-score').textContent = scoreFormat.format(game.score);
   const maxPoints = roundSize * (basePoints + (game.timed ? speedPoints : 0));
   byId('score-max').textContent = '/ ' + scoreFormat.format(maxPoints);
-  byId('result-caption').textContent = correct + ' of ' + roundSize + ' correct' + (game.timed ? '' : ' · Untimed');
-  byId('role-scores').replaceChildren(...roleKeys.map(role => {
-    const answers = game.answers.filter(({item}) => item.role === role);
-    const row = document.createElement('div');
-    const title = document.createElement('dt');
-    title.textContent = roles[role];
-    const tally = document.createElement('dd');
-    tally.textContent = answers.filter(answer => answer.correct).length + ' / ' + answers.length;
-    row.append(title, tally);
-    return row;
-  }));
+  byId('result-caption').textContent = roles[game.role] + ' · ' + correct + ' of ' + roundSize + ' correct' + (game.timed ? '' : ' · Untimed');
   byId('reviews').replaceChildren(...game.answers.map(({item, index, correct}, position) => {
     const review = document.createElement('details');
     const summary = document.createElement('summary');
@@ -1593,7 +1652,20 @@ function finishRound() {
   byId('result-title').focus({preventScroll: true});
 }
 
-byId('bank-count').textContent = bank.length;
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+byId('theme-toggle').addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try {
+    localStorage.setItem('product-judgement-theme', theme);
+  } catch {}
+});
+byId('role-options').addEventListener('click', event => {
+  const option = event.target.closest('button[data-role]');
+  if (option) chooseRole(option.dataset.role);
+});
+byId('change-role').addEventListener('click', changeRole);
+byId('result-change-role').addEventListener('click', changeRole);
 byId('start-form').addEventListener('submit', event => {
   event.preventDefault();
   startRound();
