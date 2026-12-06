@@ -6,6 +6,18 @@
 <meta name="theme-color" content="#f2f5fa">
 <meta name="description" content="Practice Product Owner, Product Manager, and AI Product Manager decisions in eight-question rounds.">
 <title>Product Judgement Challenge</title>
+<link rel="icon" href="__FAVICON_URL__" type="image/svg+xml">
+<!-- DISPLAY_PRELOAD -->
+<link rel="canonical" href="https://pmcompetencetest.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product Judgement Challenge">
+<meta property="og:description" content="Eight tricky product decisions. Pick your role and make the call.">
+<meta property="og:url" content="https://pmcompetencetest.vercel.app/">
+<meta property="og:image" content="https://pmcompetencetest.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Product Judgement Challenge. Make the call.">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 try {
   const theme = localStorage.getItem(document.documentElement.dataset.themeStorage);
@@ -36,7 +48,7 @@ try {
     <div>
       <h1 class="hero-title">Make the <span class="accent">call.</span></h1>
       <p class="lead">Practise product decisions and see the reasoning after each answer.</p>
-      <p class="stats"><span><strong>8</strong> decisions</span><span><strong>25s</strong> per decision</span><span><strong>1,000</strong> points</span></p>
+      <p class="stats"><span><strong>8</strong> decisions</span><span><strong>25s</strong> per timed decision</span><span><strong>1,000</strong> points (timed)</span></p>
     </div>
     <div class="scope-card">
       <section id="role-picker" aria-labelledby="scope-title">
@@ -91,7 +103,7 @@ try {
       </div>
       <h2 class="question-heading" id="question" tabindex="-1" aria-describedby="question-meta"></h2>
       <p class="sr-only" id="timer-alert" aria-live="polite"></p>
-      <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+      <div class="options" id="options" role="group" aria-labelledby="question"></div>
       <section class="feedback" id="feedback" aria-labelledby="verdict" hidden>
         <h3 class="feedback-heading" id="verdict" tabindex="-1" aria-describedby="rationale feedback-points"></h3>
         <p id="rationale"></p>
@@ -104,21 +116,30 @@ try {
         <div><strong id="current-score">0</strong><span>points</span></div>
         <div><strong id="current-correct">0</strong><span>correct</span></div>
       </div>
-      <progress class="progress" id="progress" aria-label="Decisions answered" value="0" max="8"></progress>
+      <div class="pips" id="progress" role="progressbar" aria-label="Decisions answered" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
       <p class="keyboard-tip">Press 1–4 to answer. Press Enter to continue after feedback.</p>
     </aside>
   </section>
   <section class="results-layout" id="results" aria-label="Round results" hidden>
     <div class="score-card">
-      <h2 id="result-title" tabindex="-1" aria-describedby="result-caption">Round complete</h2>
-      <p class="big-score"><span id="result-score"></span> <small id="score-max"></small></p>
+      <h2 id="result-title" tabindex="-1" aria-describedby="score-accessible result-caption">Round complete</h2>
+      <p class="big-score" aria-hidden="true"><span id="result-score"></span> <small id="score-max"></small></p>
+      <p class="sr-only" id="score-accessible"></p>
       <p class="score-caption" id="result-caption"></p>
       <div class="result-actions">
         <button class="btn btn-light" id="again" type="button">Play another round</button>
+        <button class="btn btn-ghost" id="share-result" type="button">Share result</button>
         <button class="btn btn-ghost" id="result-change-role" type="button">Change role</button>
       </div>
+      <p class="share-status" id="share-status" role="status"></p>
     </div>
     <div class="review-card">
+      <section class="competency-panel" aria-labelledby="competency-title">
+        <h2 id="competency-title">Competency breakdown</h2>
+        <ul class="skills" id="competencies" role="list"></ul>
+      </section>
       <h2>Review decisions</h2>
       <div id="reviews"></div>
     </div>
@@ -128,14 +149,13 @@ try {
 <footer class="footer">
   <div class="wrap">
     <div class="footer-inner">
-      <small>Your name and answers stay in this page.</small>
-      <a class="footer-link" href="./index.html" download="index.html">Download HTML</a>
+      <small>Theme and missed question IDs stay in this browser. Your optional name appears on a result image only when you share it.</small>
+      <a class="footer-link" href="__DOWNLOAD_URL__" download="index.html">Download HTML</a>
     </div>
     <details id="sources">
       <summary>Question sources</summary>
-      <p>The bank includes 15 adapted Codebasics scenarios and original questions informed by The Product Compass. The interview banks below informed new scenarios, answer choices, and rationales.</p>
+      <p>This is a practice quiz with original scenarios and explanations. The resources below informed the competencies and topics.</p>
       <ul class="source-list">
-        <li><a href="https://cb-ai-pm-challenge.vercel.app/" rel="noreferrer">Codebasics AI PM Challenge</a></li>
         <li><a href="https://www.productcompass.pm/p/your-pm-competence-map-skills-assessment" rel="noreferrer">The Product Compass · PM Competence Map</a></li>
         <li><a href="https://www.productcompass.pm/p/pm-skills-assessment-dec-2023" rel="noreferrer">The Product Compass · December discovery assessment</a></li>
         <li><a href="https://www.productcompass.pm/p/pm-skills-assessment-nov-2023" rel="noreferrer">The Product Compass · November analytics assessment</a></li>
@@ -143,16 +163,24 @@ try {
         <li><a href="https://igotanoffer.com/en/advice/ai-product-manager-interview" rel="noreferrer">IGotAnOffer</a></li>
         <li><a href="https://www.productleadership.com/blog/ai-product-manager-interview-questions/" rel="noreferrer">Institute of Product Leadership</a></li>
         <li><a href="https://productfaculty.com/blog/ai-product-manager-interview-questions/" rel="noreferrer">Product Faculty</a></li>
-        <li><a href="https://www.scribd.com/document/1005758983/PM-Question-Bank" rel="noreferrer">PM Question Bank on Scribd</a></li>
+        <li><a href="https://theproductspace.in/blogs/interview-prep/ultimate-question-bank-of-product-management-interview-questions" rel="noreferrer">The Product Space · PM interview bank</a></li>
+        <li><a href="https://www.masaischool.com/resources/product-manager-interview-questions" rel="noreferrer">Masai School · PM interview questions</a></li>
+        <li><a href="https://aged-rodent-eff.notion.site/100-Interview-Questions-Bank-for-Entry-Level-Product-Managers-126fae3241d9802d86b1f1097d212ee4?pvs=4" rel="noreferrer">Entry-Level Product Manager Resource Bank</a></li>
+        <li><a href="https://ajitesh.medium.com/5-best-pm-interview-prep-resources-in-2025-bceb6ecf6926" rel="noreferrer">Ajitesh Abhishek · PM interview practice resources</a></li>
+        <li><a href="https://www.aced.io/courses/pm" rel="noreferrer">Aced · Product Management interview prep</a></li>
+        <li><a href="https://productschool.com/blog/job-search/behind-10-most-common-product-management-interview-questions" rel="noreferrer">Product School · PM interview questions</a></li>
+        <li><a href="https://docs.google.com/spreadsheets/d/1rz10oEeLx-eGnilahKczYPhGfCUzIEKL-xRnjoQ-SX4/edit?gid=1024620532#gid=1024620532" rel="noreferrer">Lewis Lin · PM question bank</a></li>
+        <li><a href="https://www.scrum.org/resources/blog/10-interview-questions-product-owner" rel="noreferrer">Scrum.org · Product Owner interview questions</a></li>
+        <li><a href="https://in.indeed.com/career-advice/interviewing/product-owner-interview-questions" rel="noreferrer">Indeed · Product Owner interview questions</a></li>
+        <li><a href="https://hyring.com/jobseeker-toolkit/interview-questions/role/product-owner" rel="noreferrer">Hyring · Product Owner scenarios</a></li>
+        <li><a href="https://soreno.ai/product-owner" rel="noreferrer">Soreno · Product Owner interview practice</a></li>
       </ul>
     </details>
   </div>
 </footer>
-<script id="question-bank" type="application/json">
-<!-- QUESTION_BANK -->
-</script>
 <script>
 /* APPLICATION */
 </script>
+<!-- DISPLAY_LICENSE -->
 </body>
 </html>

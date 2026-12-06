@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("__DISPLAY_FONT_URL__") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --canvas: #f2f5fa;
@@ -66,6 +73,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--canvas) radial-gradient(circle, var(--dots) 1px, transparent 1.5px) 12px 12px / 24px 24px;
   color: var(--ink);
@@ -112,8 +120,15 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; }
 main { flex: 1; padding-block: clamp(var(--step-5), 5vw, 4.5rem); }
 .home-layout, .quiz-layout, .results-layout { display: grid; gap: var(--scene-gap); align-items: start; }
 .home-layout { grid-template-columns: .9fr 1.1fr; align-items: center; }
-.hero-title { font-size: var(--type-display); font-weight: 820; line-height: 1.08; letter-spacing: -.06em; }
-.hero-title .accent { display: inline-block; color: var(--accent-ink); background: var(--accent); padding-inline: .07em; }
+.hero-title { font: 800 var(--type-display) / 1.08 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.06em; }
+.hero-title .accent {
+  display: inline-block; position: relative; isolation: isolate;
+  color: var(--accent-ink); background: var(--accent-hover); padding-inline: .07em;
+}
+.hero-title .accent::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--accent); transform-origin: left;
+}
 .lead { max-width: 29rem; color: var(--muted); margin-top: var(--step-4); text-wrap: pretty; }
 .stats {
   display: flex; flex-wrap: wrap; gap: var(--step-2) var(--step-4); margin: var(--step-5) 0 0;
@@ -198,8 +213,8 @@ main { flex: 1; padding-block: clamp(var(--step-5), 5vw, 4.5rem); }
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink); text-align: left; line-height: 1.4;
 }
-.option:hover:enabled { background: var(--surface-hover); border-color: var(--control); }
-.option:disabled { cursor: default; }
+.option:not([aria-disabled="true"]):hover { background: var(--surface-hover); border-color: var(--control); }
+.option[aria-disabled="true"] { cursor: default; }
 .option.is-correct { background: var(--success-surface); border-color: var(--success); }
 .option.is-incorrect { background: var(--danger-surface); border-color: var(--danger); }
 .option-number {
@@ -231,14 +246,14 @@ main { flex: 1; padding-block: clamp(var(--step-5), 5vw, 4.5rem); }
 .round-scores { display: flex; gap: var(--step-5); margin-top: var(--step-3); }
 .round-scores strong { display: block; color: var(--accent); font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .round-scores span, .keyboard-tip, .score-caption, .big-score small { color: var(--inverse-muted); font-size: var(--type-small); }
-.progress {
-  display: block; appearance: none; overflow: hidden;
-  width: 100%; height: var(--step-1); margin-top: var(--step-4);
-  border: 0; border-radius: var(--radius-small); background: var(--inverse-line);
+.pips {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--step-1);
+  margin-top: var(--step-4);
 }
-.progress::-webkit-progress-bar { background: var(--inverse-line); }
-.progress::-webkit-progress-value { background: var(--accent); }
-.progress::-moz-progress-bar { background: var(--accent); }
+.pips i { position: relative; height: var(--step-2); overflow: hidden; border-radius: .125rem; background: var(--inverse-line); }
+.pips i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.pips i[data-state="ok"]::after, .pips i[data-state="miss"]::after { transform: scaleX(1); }
+.pips i[data-state="miss"]::after { background: #ffbdb3; }
 .keyboard-tip { margin-top: var(--step-4); }
 .results-layout { grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.15fr); }
 .score-card h2 { overflow-wrap: anywhere; }
@@ -248,6 +263,16 @@ main { flex: 1; padding-block: clamp(var(--step-5), 5vw, 4.5rem); }
 .result-actions { margin-top: var(--step-5); }
 .score-card .btn-ghost { color: var(--inverse-ink); border-color: var(--inverse-line); }
 .score-card .btn-ghost:hover { background: var(--inverse-line); }
+.score-card button:disabled { opacity: .65; cursor: wait; }
+.share-status:not(:empty) { margin-top: var(--step-2); color: var(--inverse-muted); font-size: var(--type-small); }
+.competency-panel { margin-bottom: var(--step-5); padding-bottom: var(--step-4); border-bottom: 1px solid var(--line); }
+.skills { display: grid; gap: var(--step-3); padding: 0; margin: 0; list-style: none; }
+.skill-label { display: flex; justify-content: space-between; gap: var(--step-3); font-size: var(--type-small); }
+.skill-bar {
+  display: block; overflow: hidden; margin-top: var(--step-1); height: var(--step-2);
+  border-radius: .125rem; background: var(--surface-hover); border: 1px solid var(--line);
+}
+.skill-bar i { display: block; height: 100%; background: var(--success); transform: scaleX(var(--ratio)); transform-origin: left; }
 .review-card h2 { margin-bottom: var(--step-2); }
 .review-card details { padding-block: var(--step-3); border-bottom: 1px solid var(--line); }
 .review-card details:last-child { border-bottom: 0; }
@@ -273,7 +298,7 @@ summary { cursor: pointer; }
   .round-panel h2, .keyboard-tip { display: none; }
   .round-scores { justify-content: space-between; margin-top: 0; }
   .round-scores strong { display: inline; font-size: var(--type-body); margin-right: var(--step-1); }
-  .progress { margin-top: var(--step-2); }
+  .pips { margin-top: var(--step-2); }
 }
 @media (max-width: 28rem) {
   main { padding-block: var(--step-4); }
@@ -281,11 +306,22 @@ summary { cursor: pointer; }
   .footer-inner { flex-wrap: wrap; gap: var(--step-1) var(--step-3); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-quick); }
+  .hero-title .accent::before { animation: draw-highlight 400ms var(--ease-out) both; }
   #role-settings:not([hidden]) .role-confirmation { animation: confirm-role var(--motion-confirm) var(--ease-out) both; }
   .feedback:not([hidden]) { animation: reveal-feedback var(--motion-quick) var(--ease-out) both; }
+  .pips i::after { transition: transform 200ms var(--ease-out); }
+  .option.is-correct { animation: settle-answer 160ms var(--ease-out) both; }
+  .timer[data-running="true"].is-low #timer-text { animation: timer-nudge 300ms var(--ease-out) both; }
+  #results:not([hidden]) .skill-bar i { animation: fill-skill 400ms var(--ease-out) both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .timer-track { display: none; }
 }
 @keyframes confirm-role { from { transform: scaleX(.1); opacity: .6; } to { transform: scaleX(1); opacity: 1; } }
 @keyframes reveal-feedback { from { transform: translateY(4px); opacity: .75; } to { transform: translateY(0); opacity: 1; } }
+@keyframes draw-highlight { from { transform: scaleX(0); transform-origin: left; } }
+@keyframes settle-answer { 50% { transform: scale(1.01); } }
+@keyframes timer-nudge { 50% { transform: scale(1.08); } }
+@keyframes fill-skill { from { transform: scaleX(0); } }

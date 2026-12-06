@@ -4,6 +4,17 @@ export const roles = {
   ai: 'AI Product Manager',
 };
 
+export const competencies = {
+  discovery: 'Discovery',
+  prioritisation: 'Prioritisation',
+  metrics: 'Metrics',
+  delivery: 'Delivery',
+  stakeholders: 'Stakeholders',
+  'ai-evaluation': 'AI evaluation',
+  'ai-economics': 'AI economics',
+  'ai-governance': 'AI governance',
+};
+
 export const roundSize = 8;
 export const timeLimit = 25_000;
 const basePoints = 75;
@@ -27,23 +38,43 @@ export function createQuestionBank(questions) {
     role, {deck: [], lastRoundIds: new Set()},
   ]));
 
-  function drawRound(role) {
+  function drawRound(role, missed = new Set()) {
     const rotation = rotations[role];
     const {deck, lastRoundIds} = rotation;
-    if (deck.length < roundSize) {
-      const reserved = new Set(deck.map(question => question.id));
+    const poolById = new Map(pools[role].map(question => [question.id, question]));
+    const due = [...missed].filter(id => poolById.has(id)).slice(0, 2).map(id => poolById.get(id));
+    const dueIds = new Set(due.map(question => question.id));
+    rotation.deck = deck.filter(question => !dueIds.has(question.id));
+    const next = rotation.deck;
+    const freshCount = roundSize - due.length;
+
+    if (next.length < freshCount) {
+      const reserved = new Set([...dueIds, ...next.map(question => question.id)]);
       const candidates = shuffle(pools[role].filter(question => !reserved.has(question.id)));
-      deck.push(
+      next.push(
         ...candidates.filter(question => !lastRoundIds.has(question.id)),
         ...candidates.filter(question => lastRoundIds.has(question.id))
       );
     }
-    const round = deck.splice(0, roundSize);
+    const round = [...due, ...next.splice(0, freshCount)];
     rotation.lastRoundIds = new Set(round.map(question => question.id));
     return round;
   }
 
   return { count: role => pools[role].length, drawRound };
+}
+
+export function competencyBreakdown(answers) {
+  const breakdown = new Map();
+  for (const {item, correct} of answers) {
+    const row = breakdown.get(item.competency) ?? { competency: item.competency, right: 0, total: 0 };
+    row.total++;
+    if (correct) row.right++;
+    breakdown.set(item.competency, row);
+  }
+  return [...breakdown.values()].sort((a, b) => (
+    a.right / a.total - b.right / b.total || b.total - a.total || a.competency.localeCompare(b.competency)
+  ));
 }
 
 export function createRound(role, name, timed, questions) {
