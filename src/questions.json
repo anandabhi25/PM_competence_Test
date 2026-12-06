@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "po-01",
+    "role": "po",
+    "source": "draft",
+    "skill": "Sprint trade-offs",
+    "prompt": "Sales needs one seat transfer to close a renewal this week. Ops can do it with a day's notice. A transfer UI would put the sprint's upgrade goal at risk. What do you commit to?",
+    "options": [
+      "Build the UI behind a flag and move the upgrade date.",
+      "Confirm the manual transfer with Ops and Sales. Keep the upgrade goal.",
+      "Swap in the transfer UI and cut upgrade scope to fit.",
+      "Ask Sales to extend the deadline and rank the request next sprint."
+    ],
+    "correct": 1,
+    "why": "A confirmed manual route meets the deadline while protecting the sprint goal. Give Sales a named owner and a date."
+  },
+  {
+    "id": "po-02",
+    "role": "po",
+    "source": "draft",
+    "skill": "Acceptance criteria",
+    "prompt": "An invoice import can time out after saving some rows. A retry can create duplicates. Which test earns release?",
+    "options": [
+      "Reject duplicate rows inside the file and list them.",
+      "Show a timeout message and link to import history.",
+      "Roll back writes on validation errors and allow a corrected upload.",
+      "Force a timeout after partial writes. Retry and verify one invoice per intended row, with unresolved rows reported."
+    ],
+    "correct": 3,
+    "why": "This test exercises the failure customers will see and checks that retrying preserves the intended result."
+  },
+  {
+    "id": "po-03",
+    "role": "po",
+    "source": "draft",
+    "skill": "Outcome-based slicing",
+    "prompt": "Three finance teams request dashboards to close exceptions before month-end. Their rules differ. You have one sprint. Which pilot do you choose?",
+    "options": [
+      "Build a shared dashboard and compare repeat visits.",
+      "Prototype a rules editor and ask all three teams to configure it.",
+      "Surface exceptions using one team's rules and compare on-time resolution with its baseline.",
+      "Prototype all three dashboards and ask the teams to rank them."
+    ],
+    "correct": 2,
+    "why": "One end-to-end slice tests the desired outcome with a team whose workflow you can support."
+  },
+  {
+    "id": "po-04",
+    "role": "po",
+    "source": "codebasics",
+    "skill": "Inclusive delivery",
+    "prompt": "A tutoring tool works in demos. Learners on mobile data repeatedly lose lesson progress. You can fix one thing before expanding. What comes first?",
+    "options": [
+      "Reduce the video bitrate for every lesson.",
+      "Reproduce interrupted sessions and verify learners can resume without losing work.",
+      "Preload the entire lesson over Wi-Fi.",
+      "Add a network-quality warning on the lesson screen."
+    ],
+    "correct": 1,
+    "why": "Resuming after interruptions addresses the observed loss. Testing on representative networks verifies that the learner can finish."
+  },
+  {
+    "id": "po-05",
+    "role": "po",
+    "source": "codebasics",
+    "skill": "Incremental delivery",
+    "prompt": "A two-week rules workflow handles 40% of eligible requests safely. A model may handle 60% after six months. Both can use the same queue. What do you do first?",
+    "options": [
+      "Build the model to avoid maintaining two paths.",
+      "Deploy rules without a fallback to learn faster.",
+      "Run both projects in parallel at half staffing.",
+      "Release the rules to their supported cases, keep the existing fallback, and track what remains."
+    ],
+    "correct": 3,
+    "why": "The early slice delivers value and gives you real evidence about the extra coverage the model would need to earn."
+  },
+  {
+    "id": "po-06",
+    "role": "po",
+    "source": "codebasics",
+    "skill": "Backlog sequencing",
+    "prompt": "A two-week change helps most customers a little and can be rolled back. A six-month rebuild could help your heaviest users much more, but the evidence is thin. Which sequence fits?",
+    "options": [
+      "Commit to the rebuild because it has the largest upside.",
+      "Ship the small change and validate the heavy-user problem before committing to the rebuild.",
+      "Split capacity so both options start this month.",
+      "Ask customers to vote and fund the option with the most votes."
+    ],
+    "correct": 1,
+    "why": "A reversible release yields near-term benefit. Discovery can establish whether the rebuild warrants its larger commitment."
+  },
+  {
+    "id": "po-07",
+    "role": "po",
+    "source": "map",
+    "skill": "Release risk",
+    "prompt": "A vendor retires an API Friday. You can switch verified accounts this week. Edge cases still fail, and an approved manual path can cover them. What is the release plan?",
+    "options": [
+      "Switch everyone before the deadline and triage failures.",
+      "Wait for all cases to pass and rely on the old API.",
+      "Switch verified accounts, route exceptions to the manual path, and assign cutover checks and owners.",
+      "Ask all accounts to use the manual path until the full migration is ready."
+    ],
+    "correct": 2,
+    "why": "A staged cutover meets the fixed date and makes exception handling an explicit, owned part of the release."
+  },
+  {
+    "id": "po-08",
+    "role": "po",
+    "source": "map",
+    "skill": "Definition of Done",
+    "prompt": "A story passes its happy-path checks. The team’s Definition of Done requires keyboard testing, which was skipped. The sprint ends today. How do you report it?",
+    "options": [
+      "Count it as done and log a keyboard follow-up.",
+      "Keep it open, make the gap visible, and revisit the remaining work with the team.",
+      "Count it as done because the interaction design is unchanged.",
+      "Mark it accepted but remove it from the sprint review."
+    ],
+    "correct": 1,
+    "why": "The shared Definition of Done sets the completion bar. An open item makes the outstanding work visible."
+  },
+  {
+    "id": "po-09",
+    "role": "po",
+    "source": "map",
+    "skill": "Stakeholder alignment",
+    "prompt": "Compliance needs searchable export logs. Support needs fewer export failures. One engineer is free. Both call their work urgent. What do you do first?",
+    "options": [
+      "Prioritize the team with the strongest executive sponsor.",
+      "Split the engineer's time evenly for a week.",
+      "Clarify deadlines and consequences, then agree on the smallest work that handles the binding constraint.",
+      "Rank both by customer count and take the higher number."
+    ],
+    "correct": 2,
+    "why": "The constraints tell you where delay actually matters and give both teams a common basis for sequencing."
+  },
+  {
+    "id": "po-10",
+    "role": "po",
+    "source": "map",
+    "skill": "Outcome ownership",
+    "prompt": "The goal is fewer time-sensitive claims stuck in review. Engineering proposes closing 20 backlog tickets. What belongs in the sprint review?",
+    "options": [
+      "Tickets closed and story points delivered.",
+      "How many eligible claims exceeded the review target, plus what changed for the users affected.",
+      "Total claims processed by the entire company.",
+      "Average time on claims with completed reviews."
+    ],
+    "correct": 1,
+    "why": "Measure the tail that matters to the stated goal, including claims still stuck."
+  },
+  {
+    "id": "po-11",
+    "role": "po",
+    "source": "map",
+    "skill": "Dependencies",
+    "prompt": "A partner integration is two weeks late. You can ship setup and preview now, but customers would have to redo setup at go-live. What do you release?",
+    "options": [
+      "Release setup as a preview and warn about rework.",
+      "Release the whole flow and queue all live actions.",
+      "Offer a read-only sample preview while completing a setup path that carries forward.",
+      "Move every preview and usability session to go-live."
+    ],
+    "correct": 2,
+    "why": "A sample preview can produce feedback without asking customers to enter work they will lose."
+  },
+  {
+    "id": "po-12",
+    "role": "po",
+    "source": "discovery",
+    "skill": "Workflow validation",
+    "prompt": "Warehouse staff ask for a printed pick list. Observations show they mainly need hands-free access during scans. Which backlog item should you validate first?",
+    "options": [
+      "Add a configurable print template.",
+      "Require use of the current app on a larger tablet.",
+      "Pilot one hands-free way to confirm picks and measure scanning interruptions.",
+      "Add print, voice, and tablet modes to the same story."
+    ],
+    "correct": 2,
+    "why": "The observed job is moving through scans without interruption. A small pilot tests that outcome before committing to a delivery format."
+  },
+  {
+    "id": "po-13",
+    "role": "po",
+    "source": "map",
+    "skill": "Backlog refinement",
+    "prompt": "A story says “improve notifications.” Support cites duplicates, Sales cites late delivery, and engineering estimates eight weeks. What do you do in refinement?",
+    "options": [
+      "Approve the estimate and rank the story against larger bets.",
+      "Use real cases to choose one failure mode and agree on observable acceptance criteria.",
+      "Ask engineering to split the work by system component.",
+      "Rename it “notification reliability” and add a broad service target."
+    ],
+    "correct": 1,
+    "why": "The broad label hides separate user problems. One measurable failure mode gives the team a tractable increment."
+  },
+  {
+    "id": "po-14",
+    "role": "po",
+    "source": "map",
+    "skill": "Release recovery",
+    "prompt": "After a rollout, invoice status is delayed for one customer segment. A flag can revert that segment while keeping the new experience elsewhere. What do you do first?",
+    "options": [
+      "Roll back globally and investigate trends next week.",
+      "Leave it live and publish a support article.",
+      "Revert the affected segment, tell Support how to identify it, and investigate before re-enabling.",
+      "Patch the visible delay while keeping the segment exposed."
+    ],
+    "correct": 2,
+    "why": "The targeted rollback limits the known impact and gives affected users a stable path while the team verifies the fix."
+  },
+  {
+    "id": "po-15",
+    "role": "po",
+    "source": "map",
+    "skill": "Value and effort",
+    "prompt": "A multi-step approval tool could save finance 20 hours a month. Most of the gain comes from a single reminder that takes two days. The full build takes six weeks. What goes into the sprint?",
+    "options": [
+      "The full flow, so finance only changes its routine once.",
+      "The reminder, with an agreed measure of overdue approvals.",
+      "A reporting dashboard for time spent in the full flow.",
+      "Two days of work on each step to spread the gain."
+    ],
+    "correct": 1,
+    "why": "The reminder captures the largest identified benefit and gives the team a direct way to check it."
+  },
+  {
+    "id": "po-16",
+    "role": "po",
+    "source": "discovery",
+    "skill": "Product trio",
+    "prompt": "A designer wants to test a new onboarding flow. Engineering suspects a core step is infeasible. Recruiting takes a week. What do you do now?",
+    "options": [
+      "Wait to recruit until engineering proves the full flow is feasible.",
+      "Test the full clickable mock-up and leave feasibility until after.",
+      "Have product, design, and engineering agree on risky assumptions. Run a technical spike while recruiting for the workflow test.",
+      "Ask engineering to build the whole flow so the test uses working software."
+    ],
+    "correct": 2,
+    "why": "Parallel work can answer feasibility and usability questions in a week while the trio agrees which assumptions each activity tests."
+  },
+  {
+    "id": "pm-01",
+    "role": "pm",
+    "source": "draft",
+    "skill": "Experiment denominators",
+    "prompt": "Per 100 randomized workspaces, the old flow gets 80 setup starts and 40 first projects. The new gets 60 starts and 36 first projects. The goal is more first projects. What is the readout?",
+    "options": [
+      "First-project rate fell from 40% to 36%. Check uncertainty before deciding.",
+      "Completion rose from 50% to 60% among starters. Roll out.",
+      "Starts fell from 80% to 60%. Roll back on that metric.",
+      "Compare only workspaces that completed setup."
+    ],
+    "correct": 0,
+    "why": "Starting setup is affected by the treatment. All assigned workspaces belong in the denominator for the outcome."
+  },
+  {
+    "id": "pm-02",
+    "role": "pm",
+    "source": "draft",
+    "skill": "Pricing and conversion",
+    "prompt": "An add-on gets 40 trials and two buyers. Sales blames price. Twenty-six trials missed the first meaningful task. You can run one test. Which one?",
+    "options": [
+      "Discount the next cohort and compare it with last month's.",
+      "Randomize assisted onboarding at the same price and compare paid conversion per assigned trial.",
+      "Survey nonbuyers and cut price if price is cited most.",
+      "Discount for activated users and measure discount redemptions."
+    ],
+    "correct": 1,
+    "why": "Holding price fixed helps isolate the contribution of onboarding assistance to paid conversion."
+  },
+  {
+    "id": "pm-03",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "User context",
+    "prompt": "A meal app suggests dinner dishes during the morning commute and sees few orders. What evidence should you collect first?",
+    "options": [
+      "Overall model accuracy across all hours.",
+      "Sales rankings for the unpopular dishes.",
+      "Recent morning sessions and interviews about meal timing and ordering intent.",
+      "A preference survey listing more cuisines."
+    ],
+    "correct": 2,
+    "why": "The ranking may be technically consistent while serving the wrong use occasion. Inspect the moment the suggestion appears."
+  },
+  {
+    "id": "pm-04",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "Adoption versus value",
+    "prompt": "An assistant's query volume triples after a prominent launch. Leadership wants to know whether it helps users complete work. Which measure is strongest?",
+    "options": [
+      "Average queries per assistant user.",
+      "Four-week retention of users who opted in versus everybody else.",
+      "Verified task completion among eligible users assigned to assistant access versus a holdout.",
+      "Share of active users who saw the launch message."
+    ],
+    "correct": 2,
+    "why": "A completion outcome measures the value directly. Assignment reduces the self-selection problem with opt-in comparisons."
+  },
+  {
+    "id": "pm-05",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "Selection bias",
+    "prompt": "An AI summary earns high ratings from 200 respondents. Repeat use falls. Where do you look before funding expansion?",
+    "options": [
+      "Ask the highest raters to name their favourite parts.",
+      "Sample users who tried it and stopped, including those who left no rating.",
+      "Expand the survey to collect more scores from active users.",
+      "Compare the highest and lowest ratings by account size."
+    ],
+    "correct": 1,
+    "why": "People who stop without rating may explain the retention decline. More responses from current users can preserve the same bias."
+  },
+  {
+    "id": "pm-06",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "Product strategy",
+    "prompt": "A competitor launches an AI copilot. Leadership wants a matching feature for your roadmap. How do you frame the investment?",
+    "options": [
+      "Match the competitor’s most visible feature first.",
+      "Pick a model the team can ship within the quarter.",
+      "Identify the customer job, target segment, and outcome where a copilot could make a meaningful difference.",
+      "Run a brand survey to learn whether customers associate you with AI."
+    ],
+    "correct": 2,
+    "why": "The competitive signal can prompt a hypothesis. A target job and outcome provide a basis for choosing and testing the investment."
+  },
+  {
+    "id": "pm-07",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "Portfolio prioritization",
+    "prompt": "Your largest customer wants a custom report builder. Research shows many customers struggle to find existing reports. The renewal is six months away. What informs the next roadmap decision?",
+    "options": [
+      "Commit to the report builder based on account value.",
+      "Build better search because it reaches more users.",
+      "Check the renewal dependency and whether the reporting need repeats across target accounts. Compare the two opportunities on outcomes and cost.",
+      "Split capacity evenly between both initiatives."
+    ],
+    "correct": 2,
+    "why": "Account exposure and breadth both matter. Establish the actual renewal risk and whether the custom request represents a repeatable opportunity."
+  },
+  {
+    "id": "pm-08",
+    "role": "pm",
+    "source": "codebasics",
+    "skill": "Meaningful metrics",
+    "prompt": "A writing assistant can measure clicks, generated words, and document publication. The goal is useful copy that needs little rework. Which primary metric do you choose?",
+    "options": [
+      "Generations per session.",
+      "Percentage of generated text copied to the clipboard.",
+      "Share of eligible writing tasks published with an accepted draft and little substantive editing.",
+      "Weekly active users of the assistant."
+    ],
+    "correct": 2,
+    "why": "Publication with limited rework connects the assistant to a completed job. Spot audits can check whether limited editing reflects quality."
+  },
+  {
+    "id": "pm-09",
+    "role": "pm",
+    "source": "discovery",
+    "skill": "Recruitment bias",
+    "prompt": "Sales recruits six champions for discovery. They all say setup is simple. Half of new accounts abandon it. Who do you recruit next?",
+    "options": [
+      "More champions from smaller accounts.",
+      "Admins who finished setup quickly.",
+      "Recent abandoners with different roles and account sizes, including users who never filed a ticket.",
+      "Support agents who can describe common objections."
+    ],
+    "correct": 2,
+    "why": "Abandoners experienced the failure your current sample misses. Varying their context helps surface patterns worth testing."
+  },
+  {
+    "id": "pm-10",
+    "role": "pm",
+    "source": "discovery",
+    "skill": "Usability testing",
+    "prompt": "Participants finish a prototype after the moderator hints where to start. You need to know whether the main action is discoverable. What test answers that?",
+    "options": [
+      "Ask participants to rate the clarity of the menu.",
+      "Run an open card sort on all navigation labels.",
+      "Give participants a realistic task and record their first unprompted action.",
+      "Show two layouts and ask which looks easier to use."
+    ],
+    "correct": 2,
+    "why": "An unprompted first action measures whether users can find the starting point on their own."
+  },
+  {
+    "id": "pm-11",
+    "role": "pm",
+    "source": "analytics",
+    "skill": "North Star metrics",
+    "prompt": "A learning platform wants more students to build a repeat study habit. Logins rise after adding reminders. What is the better primary outcome?",
+    "options": [
+      "Weekly logins per student account.",
+      "Reminders opened per active learner.",
+      "Share of enrolled learners who complete meaningful practice in at least three of their first four weeks.",
+      "Total minutes with the platform open."
+    ],
+    "correct": 2,
+    "why": "Repeated completion measures practice across time and includes enrolled learners who never build the habit."
+  },
+  {
+    "id": "pm-12",
+    "role": "pm",
+    "source": "analytics",
+    "skill": "Randomization unit",
+    "prompt": "You test a shared checklist. Teammates can see and use each other's checklists. You want to measure team adoption. How should you randomize?",
+    "options": [
+      "Randomize individuals and analyse only frequent users.",
+      "Randomize at the shared workspace level and analyse outcomes by assigned workspace.",
+      "Randomize individual sessions and average the results.",
+      "Randomize individuals and exclude people who share a checklist."
+    ],
+    "correct": 1,
+    "why": "Workspace assignment keeps interacting teammates in one arm and matches the level at which the outcome occurs."
+  },
+  {
+    "id": "pm-13",
+    "role": "pm",
+    "source": "analytics",
+    "skill": "Guardrail metrics",
+    "prompt": "A promotion lifts first purchases. Returns and credits also rise. The goal is profitable acquisition. What guides expansion?",
+    "options": [
+      "Gross first-purchase revenue per visitor.",
+      "Acquisition cost per first purchaser.",
+      "Incremental contribution per eligible visitor after discounts, refunds, and credits, with return-rate monitoring.",
+      "Average order value for purchases customers keep."
+    ],
+    "correct": 2,
+    "why": "Measure net incremental value across everyone eligible. Looking only at purchases that survive returns hides part of the cost."
+  },
+  {
+    "id": "pm-14",
+    "role": "pm",
+    "source": "analytics",
+    "skill": "Cohort mix",
+    "prompt": "Overall week-four retention falls. Retention rises within both self-serve and sales-assisted cohorts. The share of lower-retention self-serve accounts grew. Which readout should guide diagnosis?",
+    "options": [
+      "Treat the overall drop as evidence that both onboarding flows regressed.",
+      "Use only sales-assisted retention because it is more stable.",
+      "Compare like-for-like cohorts and quantify how much of the overall drop comes from the mix shift.",
+      "Average the two segment percentages without weights and report that as the observed rate."
+    ],
+    "correct": 2,
+    "why": "The aggregate can fall even as each segment improves. Separate within-segment change from changes in traffic mix."
+  },
+  {
+    "id": "pm-15",
+    "role": "pm",
+    "source": "analytics",
+    "skill": "Demand validation",
+    "prompt": "You have a week to test demand for scheduled reports. Building scheduling takes a month. Which test reveals commitment at the expected price?",
+    "options": [
+      "Ask users whether scheduled reports would be useful.",
+      "Offer a free rollout to early adopters and count sign-ups.",
+      "Offer a clearly labelled paid pilot and manually send the reports for teams that enroll.",
+      "Track clicks on a “coming soon” button with no pricing."
+    ],
+    "correct": 2,
+    "why": "A real paid pilot measures stronger commitment and reveals whether teams continue using the delivered report."
+  },
+  {
+    "id": "pm-16",
+    "role": "pm",
+    "source": "map",
+    "skill": "Go-to-market focus",
+    "prompt": "A self-serve collaboration tool wins agencies quickly. Enterprise prospects want procurement controls and produce long sales cycles. The next goal is more paid teams this quarter. Where do you focus?",
+    "options": [
+      "Build enterprise controls because contract sizes are larger.",
+      "Run equal acquisition campaigns for both segments.",
+      "Double down on the agency motion and set a separate milestone to test enterprise demand.",
+      "Spread enterprise requirements across the agency roadmap to keep options open."
+    ],
+    "correct": 2,
+    "why": "The agency segment already has a conversion path that fits the quarter. A separate milestone preserves learning about the longer enterprise opportunity."
+  },
+  {
+    "id": "ai-01",
+    "role": "ai",
+    "source": "draft",
+    "skill": "Controlled rollout",
+    "prompt": "A new assistant resolves more shipping tickets in tests but invents refund deadlines. Shipping and billing already use separate queues. What goes live this week?",
+    "options": [
+      "Release to both queues with a refund disclaimer.",
+      "Keep the current assistant everywhere until both pass.",
+      "Trial the new assistant on monitored shipping traffic with rollback. Keep billing on its existing route.",
+      "Release to 5% of traffic in both queues and monitor complaints."
+    ],
+    "correct": 2,
+    "why": "A queue-level boundary lets you test the measured benefit while keeping the known defective behaviour away from billing."
+  },
+  {
+    "id": "ai-02",
+    "role": "ai",
+    "source": "draft",
+    "skill": "AI unit economics",
+    "prompt": "Today, a completed case costs $0.80. The AI path costs $0.20 per case plus $2 whenever human review is needed. Quality and completion are equal. What review rate matches current cost?",
+    "options": [
+      "20%",
+      "40%",
+      "10%",
+      "30%"
+    ],
+    "correct": 3,
+    "why": "At 30%, expected review costs $0.60 per case. Add $0.20 for AI and the total matches the $0.80 baseline."
+  },
+  {
+    "id": "ai-03",
+    "role": "ai",
+    "source": "draft",
+    "skill": "Confidence thresholds",
+    "prompt": "A classifier hit 98% routing precision in a pilot. New queues use different labels. Reviewers can label 100 tickets per day. How do you set auto-routing thresholds?",
+    "options": [
+      "Shadow-route and review a sample across queues and confidence bands. Gate each queue on measured precision.",
+      "Take one pooled random sample and deploy at the pilot threshold once overall precision reaches 98%.",
+      "Launch in the busiest queue and monitor reroutes.",
+      "Label only disagreements with the current rules and assume agreement is correct."
+    ],
+    "correct": 0,
+    "why": "Labels drawn from the launch distribution let you check performance at each proposed threshold and avoid hiding a weak queue in an average."
+  },
+  {
+    "id": "ai-04",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "Error analysis",
+    "prompt": "A support bot reports 92% answer accuracy. Customers keep saying it misunderstands them. What do you investigate first?",
+    "options": [
+      "Whether a bigger model scores above 92% on the same benchmark.",
+      "Whether response length correlates with support volume.",
+      "Real failed conversations grouped by intent, context, and user language.",
+      "Whether frequent users report fewer problems than new users."
+    ],
+    "correct": 2,
+    "why": "Real failed cases help identify what the aggregate benchmark misses and where the product needs a targeted fix."
+  },
+  {
+    "id": "ai-05",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "High-stakes escalation",
+    "prompt": "A wellness assistant sometimes gives an unsupported medication dose. The team can disable that intent independently. What should ship?",
+    "options": [
+      "Leave it enabled with a more prominent disclaimer.",
+      "Require the model to report high confidence before giving a dose.",
+      "Disable dose answers, route users to a verified clinical source, and record fallback events for review.",
+      "Keep dose suggestions for users who have used the product before."
+    ],
+    "correct": 2,
+    "why": "An explicit route blocks the unsafe output class and gives users a reliable path for a high-stakes question."
+  },
+  {
+    "id": "ai-06",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "Fairness evaluation",
+    "prompt": "A lending model improves overall accuracy but rejects applicants in one region at a much higher rate. You have representative historical outcomes. What should happen before release?",
+    "options": [
+      "Lower the cutoff in that region until approval rates match.",
+      "Launch in every region and trend approval rates monthly.",
+      "Hold release and investigate data coverage, proxy features, calibration, and error rates by region with the risk team.",
+      "Remove the region field and ship if overall accuracy stays high."
+    ],
+    "correct": 2,
+    "why": "A release decision needs evidence about the source and impact of the gap. Overall accuracy and dropping one feature leave important causes untested."
+  },
+  {
+    "id": "ai-07",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "Abstention and handoff",
+    "prompt": "A service assistant cannot find the current warranty rule for an unusual product. What is the best experience?",
+    "options": [
+      "Answer from the most similar warranty article.",
+      "Ask the user to accept an unverified estimate.",
+      "Explain that the rule could not be verified and offer a handoff with the case context.",
+      "Give the most common warranty period and offer a correction later."
+    ],
+    "correct": 2,
+    "why": "Abstention avoids a false commitment. Passing context to a human reduces the effort required to resolve the case."
+  },
+  {
+    "id": "ai-08",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "Language coverage",
+    "prompt": "Speech recognition looks good in demos but struggles with several regional accents in production trials. What earns an expansion?",
+    "options": [
+      "Higher aggregate word accuracy on the existing test set.",
+      "A model with more supported languages.",
+      "Representative tests by accent, with a minimum task-success bar for each launch group.",
+      "An improved demo using a new microphone."
+    ],
+    "correct": 2,
+    "why": "Representative slice testing shows which people can complete the actual task and makes the release bar measurable."
+  },
+  {
+    "id": "ai-09",
+    "role": "ai",
+    "source": "codebasics",
+    "skill": "Build versus buy",
+    "prompt": "A product needs speech-to-text for several Indian languages. A vendor can start this month, and some dialects lack test results. How do you choose?",
+    "options": [
+      "Commit to the vendor with the broadest advertised list.",
+      "Build in-house immediately to keep full control.",
+      "Benchmark vendor options on real priority-language tasks and cost, then build only if gaps justify it.",
+      "Select the cheapest vendor by published word error rate."
+    ],
+    "correct": 2,
+    "why": "Representative tasks and operating costs reveal whether a vendor meets the need. Targeted internal work can address proven gaps."
+  },
+  {
+    "id": "ai-10",
+    "role": "ai",
+    "source": "discovery",
+    "skill": "Value versus feasibility",
+    "prompt": "You are unsure whether analysts want weekly AI-generated briefings or whether a model can support them reliably. How do you use two weeks?",
+    "options": [
+      "Build the full model integration and launch to all analysts.",
+      "Ask analysts whether they would trust an AI briefing.",
+      "Run a manual briefing pilot to test repeat use, and separately evaluate model output on a representative set.",
+      "Train on the most active analysts' data and measure clicks on samples."
+    ],
+    "correct": 2,
+    "why": "The pilot tests whether the outcome is valuable. A separate evaluation isolates whether the proposed implementation can meet the quality bar."
+  },
+  {
+    "id": "ai-11",
+    "role": "ai",
+    "source": "analytics",
+    "skill": "Evaluation leakage",
+    "prompt": "After prompt tuning, benchmark accuracy jumps from 82% to 95%. The team reviewed every benchmark failure during tuning. What justifies a launch decision?",
+    "options": [
+      "Rerun the same benchmark with a higher temperature.",
+      "Ship after a second person confirms the 95% score.",
+      "Evaluate the frozen prompt on fresh, representative cases with a predefined rubric and compare with the current version.",
+      "Remove ambiguous failures and recompute the benchmark score."
+    ],
+    "correct": 2,
+    "why": "The tuning benchmark became development data. Fresh cases help estimate performance on examples that did not shape the prompt."
+  },
+  {
+    "id": "ai-12",
+    "role": "ai",
+    "source": "map",
+    "skill": "Data governance",
+    "prompt": "User transcripts are authorized for service delivery. A model vendor's default settings retain prompts for training. An approved zero-retention option takes a week to enable. What do you do?",
+    "options": [
+      "Use a small sample while waiting for the option.",
+      "Ask users to opt out through a notice after launch.",
+      "Validate the approved data path before sending transcripts. Use synthetic examples for internal checks in the meantime.",
+      "Strip names and proceed with real transcripts on the default settings."
+    ],
+    "correct": 2,
+    "why": "The approved use governs the data flow. Synthetic examples let development proceed while the production path is checked."
+  },
+  {
+    "id": "ai-13",
+    "role": "ai",
+    "source": "analytics",
+    "skill": "Human review capacity",
+    "prompt": "An AI queue routes 200 cases daily. At the current threshold, 60 need review. Reviewers can handle 35. Raising the threshold for automation increases reviews. How do you launch?",
+    "options": [
+      "Raise the automation threshold and keep the 200-case rollout.",
+      "Lower the threshold to fit reviewer capacity.",
+      "Cap traffic so reviews fit capacity and use the existing path for overflow while collecting quality data.",
+      "Queue every excess case for next-day review without changing launch scope."
+    ],
+    "correct": 2,
+    "why": "A traffic cap can protect the quality threshold and service levels at the available review capacity."
+  },
+  {
+    "id": "ai-14",
+    "role": "ai",
+    "source": "analytics",
+    "skill": "Outcome quality",
+    "prompt": "Agents accept 90% of AI drafts. A blinded audit finds some accepted drafts violate policy. What metric should gate expansion?",
+    "options": [
+      "Acceptance rate among experienced agents.",
+      "Edits per accepted draft.",
+      "Policy-compliant resolutions in a random sample of assigned cases, with severe error rates tracked separately.",
+      "Average agent satisfaction with drafts."
+    ],
+    "correct": 2,
+    "why": "Acceptance captures behaviour. A blinded outcome sample can reveal quiet errors, and a separate severe-error rate keeps consequential failures visible."
+  },
+  {
+    "id": "ai-15",
+    "role": "ai",
+    "source": "map",
+    "skill": "Model operations",
+    "prompt": "A vendor plans to replace your production model overnight. Your latest release passed with the current model. What reduces regression risk?",
+    "options": [
+      "Automatically take the update because the vendor's aggregate benchmark improved.",
+      "Keep your existing prompt and compare support tickets the next week.",
+      "Pin a version if supported, run release evaluations on the new version, and plan a staged cutover with rollback.",
+      "Compare model outputs on several demo prompts and switch if they read well."
+    ],
+    "correct": 2,
+    "why": "Version control and release evaluations let you identify changes before exposing customers, with a clear recovery path during rollout."
+  },
+  {
+    "id": "ai-16",
+    "role": "ai",
+    "source": "analytics",
+    "skill": "Latency and quality",
+    "prompt": "A larger model improves judged answer quality but pushes p95 latency beyond the user's workflow budget. Failures cluster in complex cases. What product test is strongest?",
+    "options": [
+      "Switch everyone to the large model and watch satisfaction.",
+      "Keep the small model everywhere and optimize the prompt first.",
+      "Test routing only complex cases to the large model. Measure successful completions, p95 latency, and cost.",
+      "Stream the large model's first tokens and track time to first token alone."
+    ],
+    "correct": 2,
+    "why": "Targeted routing tests whether extra quality earns the latency and cost trade-off where it is most needed."
+  },
+  {
+    "id": "po-17",
+    "role": "po",
+    "source": "exercises",
+    "skill": "Release sequencing",
+    "prompt": "An API migration will halve processing time. Two customers use a legacy field that disappears. What should the first release include?",
+    "options": [
+      "Migrate compatible accounts and verify a supported route for the two exceptions.",
+      "Remove the field and email the exceptions.",
+      "Wait until nobody uses the field.",
+      "Migrate the two exceptions first to learn fastest."
+    ],
+    "correct": 0,
+    "why": "A compatibility boundary unlocks the gain while keeping workflows available for affected customers."
+  },
+  {
+    "id": "po-18",
+    "role": "po",
+    "source": "scribd",
+    "skill": "Failed launch",
+    "prompt": "A release reduced setup steps but Support sees more users locked out. The feature flag is reversible. What is your immediate call?",
+    "options": [
+      "Revert the affected flow and preserve affected-session evidence for diagnosis.",
+      "Leave it live until next week's survey.",
+      "Add a help article and expand slowly.",
+      "Disable setup until engineering determines the cause."
+    ],
+    "correct": 0,
+    "why": "Restore the known working path and retain enough evidence to investigate."
+  },
+  {
+    "id": "po-19",
+    "role": "po",
+    "source": "exercises",
+    "skill": "Delivery trade-offs",
+    "prompt": "The team can meet a launch date by deferring audit exports. One signed pilot requires exports from day one. What do you propose?",
+    "options": [
+      "Decouple pilot eligibility and keep the export prerequisite for the signed pilot.",
+      "Ship the same reduced scope to every pilot.",
+      "Shift the whole launch to include every export format.",
+      "Ask the pilot to report missing exports as bugs."
+    ],
+    "correct": 0,
+    "why": "Separating release cohorts preserves a firm obligation and allows an eligible cohort to learn."
+  },
+  {
+    "id": "po-20",
+    "role": "po",
+    "source": "scribd",
+    "skill": "Stakeholder conflict",
+    "prompt": "Two stakeholders dispute the release order. One cites committed renewal terms and the other cites a survey. Which artifact should drive the decision?",
+    "options": [
+      "An agreed comparison of the actual commitments, expected outcomes, effort, and risks.",
+      "A count of supporters in each stakeholder's team.",
+      "A backlog sorted by relationship importance.",
+      "A combined roadmap that starts both items on the same day."
+    ],
+    "correct": 0,
+    "why": "A shared comparison lets the team weigh obligations and upside using the same facts."
+  },
+  {
+    "id": "po-21",
+    "role": "po",
+    "source": "faculty",
+    "skill": "AI handoff",
+    "prompt": "A draft assistant's operator handoff loses the source document and the draft. Which improvement should acceptance criteria require?",
+    "options": [
+      "Save the draft and carry the source and decision context to the authorized reviewer.",
+      "Show a message asking users to restart.",
+      "Keep the draft only in the model session.",
+      "Raise the confidence threshold for initiating handoff."
+    ],
+    "correct": 0,
+    "why": "The release condition should verify that the next person can finish the work using the same context."
+  },
+  {
+    "id": "po-22",
+    "role": "po",
+    "source": "leadership",
+    "skill": "AI release readiness",
+    "prompt": "Legal accepts AI-generated drafts only with human approval. The draft and approval steps are separate stories. Which slice can go to customers?",
+    "options": [
+      "A complete draft-and-approval path with evidence that unapproved drafts cannot be sent.",
+      "The draft step with a reminder to get approval.",
+      "The draft step for customers who opt in.",
+      "The approval screen pointing to a demo draft."
+    ],
+    "correct": 0,
+    "why": "The end-to-end slice delivers usable value while enforcing the agreed release requirement."
+  },
+  {
+    "id": "po-23",
+    "role": "po",
+    "source": "igotanoffer",
+    "skill": "Latency budget",
+    "prompt": "An AI search preview misses its response-time target for large workspaces. What should the next increment demonstrate?",
+    "options": [
+      "Successful searches within the time budget on representative large workspaces, with a fallback for slow requests.",
+      "Lower average response time across all workspaces.",
+      "A loading animation that starts immediately.",
+      "Fewer generated tokens in the test environment."
+    ],
+    "correct": 0,
+    "why": "A representative acceptance test checks the users who experience the failure and whether they can still finish."
+  },
+  {
+    "id": "po-24",
+    "role": "po",
+    "source": "exercises",
+    "skill": "Instrumentation",
+    "prompt": "A refund pilot is ready, but the team cannot tell whether refunded orders are double-counted. What should the Product Owner do before expanding?",
+    "options": [
+      "Verify one refund outcome per order against the ledger in the pilot.",
+      "Expand and compare total refunds with last quarter.",
+      "Count clicks on the refund button until the export is ready.",
+      "Collect a few screenshots of successful refunds."
+    ],
+    "correct": 0,
+    "why": "Reconciliation provides a trustworthy outcome before the pilot is used to justify expansion."
+  },
+  {
+    "id": "pm-17",
+    "role": "pm",
+    "source": "exercises",
+    "skill": "Metric diagnosis",
+    "prompt": "Watch time falls 30% on Android the day a player update ships. iOS is flat. What is your first analysis?",
+    "options": [
+      "Compare playback starts and minutes with independent event sources by version before deciding whether usage fell.",
+      "Offer Android users credits to recover watch time.",
+      "Roll back all platforms immediately.",
+      "Compare total watch time against the same month last year."
+    ],
+    "correct": 0,
+    "why": "Version-level evidence and a separate data source distinguish a playback regression from tracking loss."
+  },
+  {
+    "id": "pm-18",
+    "role": "pm",
+    "source": "exercises",
+    "skill": "Product sense",
+    "prompt": "Transit riders ask a maps app for more route options. Research shows late transfers cause most abandoned trips. What do you pilot?",
+    "options": [
+      "A transfer reliability cue measured against successful transfers.",
+      "More route choices ranked by number of stops.",
+      "A generic route-planning satisfaction survey.",
+      "A route editor for power users."
+    ],
+    "correct": 0,
+    "why": "The pilot targets the reason trips fail and measures whether people complete the transfer."
+  },
+  {
+    "id": "pm-19",
+    "role": "pm",
+    "source": "scribd",
+    "skill": "Retention diagnosis",
+    "prompt": "Registrations are flat but active subscribers decline. Acquisition wants more spend. What do you examine first?",
+    "options": [
+      "Renewal and cancellation by tenure and plan, with billing failures separated.",
+      "Ad click-through rate by placement.",
+      "Referral traffic over the same period.",
+      "The percentage of visitors reaching signup."
+    ],
+    "correct": 0,
+    "why": "Cohort and billing data locate the source of paid-base loss before spending on replacement acquisition."
+  },
+  {
+    "id": "pm-20",
+    "role": "pm",
+    "source": "scribd",
+    "skill": "Pricing trade-off",
+    "prompt": "A price test increases revenue per buyer but fewer visitors pay. What determines whether to roll it out?",
+    "options": [
+      "Incremental contribution per assigned visitor, with churn and refunds tracked.",
+      "Revenue per buyer at the higher price.",
+      "Conversion among people who opened the pricing page.",
+      "The share of purchasers choosing annual billing."
+    ],
+    "correct": 0,
+    "why": "Using assigned visitors captures both lost buyers and the margin from retained buyers."
+  },
+  {
+    "id": "pm-21",
+    "role": "pm",
+    "source": "exercises",
+    "skill": "Marketplace health",
+    "prompt": "A marketplace boosts buyer demand in one city. Orders grow but cancellations jump as sellers run out of stock. What would you test next?",
+    "options": [
+      "Limit promotion to available inventory and compare completed orders per eligible visit.",
+      "Double the promotion to recover growth.",
+      "Remove cancellation counts for out-of-stock orders.",
+      "Expand only in neighbourhoods with the most clicks."
+    ],
+    "correct": 0,
+    "why": "The experiment tests whether inventory-aware demand creates actually fulfilled orders."
+  },
+  {
+    "id": "pm-22",
+    "role": "pm",
+    "source": "igotanoffer",
+    "skill": "AI product strategy",
+    "prompt": "Customers say they want AI-generated slides, but interviews show their biggest delay is collecting approved numbers. What do you validate first?",
+    "options": [
+      "Whether providing approved data in the existing workflow reduces time to a usable deck.",
+      "Whether a high-fidelity slide demo increases stated interest.",
+      "Whether a slide-generation model can beat competitors on aesthetics.",
+      "Whether adding AI to the plan supports a price increase."
+    ],
+    "correct": 0,
+    "why": "Testing the upstream bottleneck reveals whether the proposed feature addresses the job."
+  },
+  {
+    "id": "pm-23",
+    "role": "pm",
+    "source": "leadership",
+    "skill": "Executive alignment",
+    "prompt": "A board demo impressed executives. A pilot shows higher satisfaction but no improvement in task completion. Which recommendation is most defensible?",
+    "options": [
+      "Extend a bounded pilot to resolve the gap with a predefined completion target.",
+      "Expand on satisfaction while setting a completion target later.",
+      "Stop the pilot because demos cannot predict adoption.",
+      "Substitute testimonial count as the primary metric."
+    ],
+    "correct": 0,
+    "why": "A bounded follow-up protects the original outcome while testing whether satisfaction can translate to value."
+  },
+  {
+    "id": "pm-24",
+    "role": "pm",
+    "source": "faculty",
+    "skill": "AI defensibility",
+    "prompt": "A competing product uses the same model. Your users repeatedly correct output using proprietary workflow feedback. What investment best tests a durable advantage?",
+    "options": [
+      "Evaluate whether permissioned feedback improves repeat task success in your workflow.",
+      "Upgrade to the competitor's latest model every week.",
+      "Standardize prompts across industries to grow coverage.",
+      "Move the AI feature to a separate premium site."
+    ],
+    "correct": 0,
+    "why": "A measured feedback loop can improve the workflow in ways shared model access alone cannot reproduce."
+  },
+  {
+    "id": "ai-17",
+    "role": "ai",
+    "source": "faculty",
+    "skill": "Retrieval versus tuning",
+    "prompt": "An assistant cites last quarter's policy. The policy changes weekly and is already maintained in approved documents. What do you test first?",
+    "options": [
+      "Retrieve the latest approved passages and verify citations and freshness.",
+      "Fine-tune on last year's support transcripts.",
+      "Increase generation temperature to find current answers.",
+      "Expand the static system prompt with past announcements."
+    ],
+    "correct": 0,
+    "why": "Retrieval gives the product a path to current, verifiable facts without retraining for each update."
+  },
+  {
+    "id": "ai-18",
+    "role": "ai",
+    "source": "faculty",
+    "skill": "Judge calibration",
+    "prompt": "An automated evaluator prefers long responses. Human reviewers prefer concise answers that cite their source. What should gate its use?",
+    "options": [
+      "Compare judge and blinded human ratings on held-out cases that vary length and evidence.",
+      "Ask another automated judge to score the same answers.",
+      "Match the evaluator's mean score to the human mean once.",
+      "Average the judge's score with response length."
+    ],
+    "correct": 0,
+    "why": "Agreement on a varied sample can expose systematic disagreements hidden by average scores."
+  },
+  {
+    "id": "ai-19",
+    "role": "ai",
+    "source": "igotanoffer",
+    "skill": "Evaluation design",
+    "prompt": "You are launching an assistant for a workflow with no production logs. What should the initial evaluation contain?",
+    "options": [
+      "Expert-authored common, rare, ambiguous, and failure cases with explicit success criteria.",
+      "A large random sample of general web questions.",
+      "The examples the team used to tune the prompt.",
+      "Only cases the current prototype already handles successfully."
+    ],
+    "correct": 0,
+    "why": "Representative cases with expected behaviour make the first evaluation useful before logs exist."
+  },
+  {
+    "id": "ai-20",
+    "role": "ai",
+    "source": "igotanoffer",
+    "skill": "Autonomy boundary",
+    "prompt": "An assistant drafts vendor payment changes. Drafts save time, but sending the wrong change would be costly. Where should autonomy stop?",
+    "options": [
+      "Generate a reviewable draft and require an authorized user to approve the change.",
+      "Apply changes above a model confidence threshold.",
+      "Automatically apply low-value changes and summarize weekly.",
+      "Ask users to approve the assistant once during onboarding."
+    ],
+    "correct": 0,
+    "why": "Approval at the specific action preserves drafting benefits while making the commitment explicit."
+  },
+  {
+    "id": "ai-21",
+    "role": "ai",
+    "source": "leadership",
+    "skill": "Evaluation outside the lab",
+    "prompt": "Offline answer accuracy improves. In a live pilot, fewer users finish their task because a new verification step takes longer. Which decision is best?",
+    "options": [
+      "Test a lower-friction verification flow while tracking task completion and consequential errors.",
+      "Expand because accuracy is the leading indicator.",
+      "Remove verification across all requests.",
+      "Replace task completion with time spent in the assistant."
+    ],
+    "correct": 0,
+    "why": "User value depends on the end-to-end workflow as well as the quality of individual answers."
+  },
+  {
+    "id": "ai-22",
+    "role": "ai",
+    "source": "leadership",
+    "skill": "Responsible AI",
+    "prompt": "An AI writing tool gives better suggestions to employees whose examples dominate the training set. What launch evidence do you need?",
+    "options": [
+      "Representative task success and failure severity by group, with a release bar for affected groups.",
+      "A higher aggregate win rate in an employee survey.",
+      "A disclaimer explaining that quality varies.",
+      "Lower variance in response length across groups."
+    ],
+    "correct": 0,
+    "why": "Slice-level outcomes show who benefits and whether any material quality gap remains."
+  },
+  {
+    "id": "ai-23",
+    "role": "ai",
+    "source": "faculty",
+    "skill": "Usage-based pricing",
+    "prompt": "A fixed-price AI plan is profitable for typical teams. Heavy accounts can exceed their fees in inference costs. What pricing experiment addresses the risk?",
+    "options": [
+      "Test a clear included allowance and overage prices against usage, retention, and margin.",
+      "Raise the flat price using average monthly volume.",
+      "Charge by input length without showing users estimated cost.",
+      "Limit access by team size regardless of usage."
+    ],
+    "correct": 0,
+    "why": "A transparent allowance ties price to the cost driver and makes the effect on valuable usage measurable."
+  },
+  {
+    "id": "ai-24",
+    "role": "ai",
+    "source": "igotanoffer",
+    "skill": "Model selection",
+    "prompt": "A small model handles routine claims well. A bigger one improves ambiguous cases but doubles cost. What makes the switching decision?",
+    "options": [
+      "Compare a routed system with both baselines on quality, delay, and cost per completed claim.",
+      "Use the bigger model because it leads on average accuracy.",
+      "Use the smaller model because it is cheaper per call.",
+      "Switch models based on which was released most recently."
+    ],
+    "correct": 0,
+    "why": "Routing only earns its complexity if it improves the actual outcome within latency and cost limits."
+  }
+]

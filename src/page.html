@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme-storage="product-judgement-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f5fa">
+<meta name="description" content="Practice Product Owner, Product Manager, and AI Product Manager decisions in eight-question rounds.">
+<title>Product Judgement Challenge</title>
+<script>
+try {
+  const theme = localStorage.getItem(document.documentElement.dataset.themeStorage);
+  if (theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {
+  // The light theme is usable without local storage.
+}
+</script>
+<style>
+/* STYLES */
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Product Judgement Challenge</span>
+    </div>
+    <div class="header-actions">
+      <a class="top-link" id="sources-link" href="#sources">Sources</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="home-layout" id="home">
+    <div>
+      <h1 class="hero-title">Make the <span class="accent">call.</span></h1>
+      <p class="lead">Practise product decisions and see the reasoning after each answer.</p>
+      <p class="stats"><span><strong>8</strong> decisions</span><span><strong>25s</strong> per decision</span><span><strong>1,000</strong> points</span></p>
+    </div>
+    <div class="scope-card">
+      <section id="role-picker" aria-labelledby="scope-title">
+        <h2 class="card-heading" id="scope-title" tabindex="-1">Choose your role</h2>
+        <ul class="role-list" id="role-options">
+          <li class="role-item">
+            <span class="role-tag" aria-hidden="true">PO</span>
+            <div>
+              <button class="role-choice" type="button" data-role="po" aria-describedby="po-description">Product Owner</button>
+              <p class="role-description" id="po-description">Backlog, delivery, and release decisions</p>
+            </div>
+          </li>
+          <li class="role-item">
+            <span class="role-tag" aria-hidden="true">PM</span>
+            <div>
+              <button class="role-choice" type="button" data-role="pm" aria-describedby="pm-description">Product Manager</button>
+              <p class="role-description" id="pm-description">Discovery, strategy, and experiments</p>
+            </div>
+          </li>
+          <li class="role-item">
+            <span class="role-tag" aria-hidden="true">AI</span>
+            <div>
+              <button class="role-choice" type="button" data-role="ai" aria-describedby="ai-description">AI Product Manager</button>
+              <p class="role-description" id="ai-description">Evaluation, unit economics, and rollout</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="role-settings" aria-labelledby="selected-role" hidden>
+        <span class="role-confirmation" aria-hidden="true"></span>
+        <h2 class="card-heading" id="selected-role" tabindex="-1" aria-describedby="role-summary"></h2>
+        <p class="card-summary" id="role-summary"></p>
+        <form class="start-form" id="start-form">
+          <label class="name-label" for="player">Name <span>(optional)</span><input class="input" id="player" name="player" type="text" autocomplete="off" maxlength="40"></label>
+          <label class="check"><input id="practice" type="checkbox"> Untimed practice</label>
+          <div class="form-actions">
+            <button class="btn btn-light" type="submit">Start challenge</button>
+            <button class="btn btn-ghost" id="change-role" type="button">Change role</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+  <section class="quiz-layout" id="quiz" aria-label="Challenge round" hidden>
+    <div class="question-card">
+      <div class="quiz-top">
+        <p class="question-meta" id="question-meta"></p>
+        <p class="timer" id="timer" role="timer" aria-label="Time remaining" aria-live="off">
+          <span class="timer-track" aria-hidden="true"><span class="timer-fill" id="timer-fill"></span></span>
+          <span id="timer-text"></span>
+        </p>
+      </div>
+      <h2 class="question-heading" id="question" tabindex="-1" aria-describedby="question-meta"></h2>
+      <p class="sr-only" id="timer-alert" aria-live="polite"></p>
+      <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+      <section class="feedback" id="feedback" aria-labelledby="verdict" hidden>
+        <h3 class="feedback-heading" id="verdict" tabindex="-1" aria-describedby="rationale feedback-points"></h3>
+        <p id="rationale"></p>
+        <div class="feedback-actions"><span class="points" id="feedback-points"></span><button class="btn" id="next" type="button">Next decision</button></div>
+      </section>
+    </div>
+    <aside class="round-panel" aria-labelledby="round-title">
+      <h2 id="round-title">Round progress</h2>
+      <div class="round-scores">
+        <div><strong id="current-score">0</strong><span>points</span></div>
+        <div><strong id="current-correct">0</strong><span>correct</span></div>
+      </div>
+      <progress class="progress" id="progress" aria-label="Decisions answered" value="0" max="8"></progress>
+      <p class="keyboard-tip">Press 1–4 to answer. Press Enter to continue after feedback.</p>
+    </aside>
+  </section>
+  <section class="results-layout" id="results" aria-label="Round results" hidden>
+    <div class="score-card">
+      <h2 id="result-title" tabindex="-1" aria-describedby="result-caption">Round complete</h2>
+      <p class="big-score"><span id="result-score"></span> <small id="score-max"></small></p>
+      <p class="score-caption" id="result-caption"></p>
+      <div class="result-actions">
+        <button class="btn btn-light" id="again" type="button">Play another round</button>
+        <button class="btn btn-ghost" id="result-change-role" type="button">Change role</button>
+      </div>
+    </div>
+    <div class="review-card">
+      <h2>Review decisions</h2>
+      <div id="reviews"></div>
+    </div>
+  </section>
+  <noscript><p>This quiz needs JavaScript to rotate questions and score answers.</p></noscript>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <small>Your name and answers stay in this page.</small>
+      <a class="footer-link" href="./index.html" download="index.html">Download HTML</a>
+    </div>
+    <details id="sources">
+      <summary>Question sources</summary>
+      <p>The bank includes 15 adapted Codebasics scenarios and original questions informed by The Product Compass. The interview banks below informed new scenarios, answer choices, and rationales.</p>
+      <ul class="source-list">
+        <li><a href="https://cb-ai-pm-challenge.vercel.app/" rel="noreferrer">Codebasics AI PM Challenge</a></li>
+        <li><a href="https://www.productcompass.pm/p/your-pm-competence-map-skills-assessment" rel="noreferrer">The Product Compass · PM Competence Map</a></li>
+        <li><a href="https://www.productcompass.pm/p/pm-skills-assessment-dec-2023" rel="noreferrer">The Product Compass · December discovery assessment</a></li>
+        <li><a href="https://www.productcompass.pm/p/pm-skills-assessment-nov-2023" rel="noreferrer">The Product Compass · November analytics assessment</a></li>
+        <li><a href="https://www.productmanagementexercises.com/interview-questions" rel="noreferrer">Product Management Exercises</a></li>
+        <li><a href="https://igotanoffer.com/en/advice/ai-product-manager-interview" rel="noreferrer">IGotAnOffer</a></li>
+        <li><a href="https://www.productleadership.com/blog/ai-product-manager-interview-questions/" rel="noreferrer">Institute of Product Leadership</a></li>
+        <li><a href="https://productfaculty.com/blog/ai-product-manager-interview-questions/" rel="noreferrer">Product Faculty</a></li>
+        <li><a href="https://www.scribd.com/document/1005758983/PM-Question-Bank" rel="noreferrer">PM Question Bank on Scribd</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+<script id="question-bank" type="application/json">
+<!-- QUESTION_BANK -->
+</script>
+<script>
+/* APPLICATION */
+</script>
+</body>
+</html>
